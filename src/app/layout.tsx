@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Barlow_Condensed, Work_Sans } from "next/font/google";
 import { site } from "@/data/content";
 import "./globals.css";
@@ -43,16 +43,26 @@ export const metadata: Metadata = {
   },
 };
 
+/* Hace que el sitio se mida con el ancho real del celular en vez de
+   simular una pantalla de escritorio y achicar todo. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0b0a0a",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-AR">
-      <body
-        className={`${anton.variable} ${barlow.variable} ${workSans.variable}`}
-      >
-        {children}
-      </body>
+    /* Las variables de las fuentes van en <html>, no en <body>:
+       los tokens de Tailwind (@theme) se declaran en :root, que es
+       <html>, y ahi tienen que poder resolver var(--font-anton). */
+    <html
+      lang="es-AR"
+      className={`${anton.variable} ${barlow.variable} ${workSans.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }
