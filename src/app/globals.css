@@ -538,26 +538,72 @@ footer .wrap {
   color: var(--color-fg-dim);
 }
 
-/* ---------- celular ---------- */
-@media (max-width: 860px) {
+/* ===============================================================
+   RESPONSIVE
+   Tres escalones, de pantalla grande a chica. Cada uno solo
+   ajusta lo que hace falta; el diseno de escritorio no cambia.
+     1100px -> tablet / notebook chica
+      860px -> celular apoyado (y tablet vertical)
+      560px -> celular angosto
+   =============================================================== */
+
+/* ---------- tablet / notebook chica ---------- */
+@media (max-width: 1100px) {
+  section {
+    padding-block: 72px;
+  }
+
+  .section-head {
+    margin-bottom: 38px;
+  }
+
   .about .wrap {
-    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .about figure::before {
-    display: none;
+  .contact .wrap {
+    gap: 40px;
   }
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
-
+  /* 6 fotos al lado son muy finitas: pasan a 3 por fila */
   .gallery-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .contact .wrap {
+  .card {
+    padding: 32px 24px;
+  }
+}
+
+/* ---------- celular / tablet vertical ---------- */
+@media (max-width: 860px) {
+  section {
+    padding-block: 60px;
+  }
+
+  /* las dos columnas pasan a una sola */
+  .about .wrap,
+  .contact .wrap,
+  .cards {
     grid-template-columns: 1fr;
+  }
+
+  .about .wrap,
+  .contact .wrap {
+    gap: 34px;
+  }
+
+  /* el marco rojo detras de la foto no entra bien en una columna */
+  .about figure::before {
+    display: none;
+  }
+
+  /* la foto de "quien te entrena" no tiene que comerse la pantalla */
+  .about figure img {
+    width: 100%;
+    height: auto;
+    max-height: 68svh;
+    object-fit: cover;
   }
 
   .stats .wrap {
@@ -572,5 +618,143 @@ footer .wrap {
 
   .stat:first-child {
     border-top: none;
+  }
+
+  .hero-content {
+    padding-top: 100px;
+    padding-bottom: 48px;
+  }
+
+  .hero .tagline {
+    font-size: 1rem;
+    max-width: none;
+  }
+
+  .about .pull {
+    font-size: 1.3rem;
+    max-width: none;
+  }
+
+  .break {
+    min-height: 52svh;
+  }
+}
+
+/* ---------- celular angosto ---------- */
+@media (max-width: 560px) {
+  section {
+    padding-block: 48px;
+  }
+
+  .section-head {
+    margin-bottom: 28px;
+  }
+
+  /* los botones ocupan todo el ancho: mas faciles de tocar */
+  .hero .ctas {
+    gap: 10px;
+  }
+
+  .hero .ctas .btn-primary,
+  .hero .ctas .btn-ghost {
+    flex: 1 1 100%;
+    text-align: center;
+    padding: 16px 20px;
+  }
+
+  .hero-content {
+    padding-top: 92px;
+    padding-bottom: 40px;
+  }
+
+  .hero .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* 3 fotos por fila quedan diminutas: mejor 2 */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  .card {
+    padding: 26px 20px;
+    gap: 12px;
+  }
+
+  .about p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* el footer en dos lineas en vez de apretado al costado */
+  footer .wrap {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .topbar .name {
+    font-size: 0.92rem;
+  }
+
+  .topbar .cta {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+
+  /* el campo de texto mas corto para que se vea el boton */
+  textarea {
+    min-height: 96px;
+  }
+}
+
+/* ---------- celular muy chico (iPhone SE y similares) ---------- */
+@media (max-width: 380px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat .num {
+    font-size: 1.7rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.9rem, 15vw, 4rem);
+  }
+}
+
+/* ---------- celular acostado (poca altura) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero-content {
+    padding-top: 76px;
+    padding-bottom: 28px;
+  }
+
+  .break {
+    min-height: 70svh;
+  }
+}
+
+/* ---------- respeta "reducir movimiento" del sistema ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid .shot img {
+    transition: none;
+  }
+
+  .gallery-grid .shot:hover img {
+    transform: none;
+  }
+}
+
+/* ---------- en pantallas tactiles no hay hover ---------- */
+@media (hover: none) {
+  /* las fotos se ven a color directamente, sin esperar el hover */
+  .gallery-grid .shot img {
+    filter: grayscale(0.25) contrast(1.05);
   }
 }
