@@ -4,6 +4,7 @@
    Lo necesita porque usa useState y escucha el submit del form. */
 
 import { useState } from "react";
+import Reveal from "@/components/Reveal";
 import { contact } from "@/data/content";
 
 type Status = "idle" | "sending" | "ok" | "error";
@@ -41,11 +42,11 @@ export default function Contact() {
   return (
     <section className="contact" id={contact.id}>
       <div className="wrap gutter">
-        <div>
+        <Reveal>
           <span className="eyebrow">{contact.eyebrow}</span>
           <h2>{contact.heading}</h2>
           <p>{contact.text}</p>
-        </div>
+        </Reveal>
 
         <form onSubmit={handleSubmit}>
           <div className="field">

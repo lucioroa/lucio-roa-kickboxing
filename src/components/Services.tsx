@@ -1,14 +1,15 @@
 import ServiceIcon from "@/components/ServiceIcon";
+import Reveal from "@/components/Reveal";
 import { services } from "@/data/content";
 
 export default function Services() {
   return (
     <section className="services">
       <div className="wrap gutter">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="eyebrow">{services.eyebrow}</span>
           <h2>{services.heading}</h2>
-        </div>
+        </Reveal>
         <div className="cards">
           {services.cards.map((card) => (
             <div className="card" key={card.title}>
