@@ -779,3 +779,52 @@ footer .wrap {
   opacity: 1;
   transform: none;
 }
+
+/* ---------- entrada del hero ----------
+   El hero no espera al scroll: ya se ve al cargar. Por eso usa una
+   animación con keyframes y no IntersectionObserver. */
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero .tagline,
+.hero .ctas {
+  animation: subir 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero .eyebrow {
+  animation-delay: 0.1s;
+}
+.hero h1 {
+  animation-delay: 0.2s;
+}
+.hero .tagline {
+  animation-delay: 0.36s;
+}
+.hero .ctas {
+  animation-delay: 0.5s;
+}
+
+/* la foto del hero arranca apenas acercada y se asienta */
+@keyframes asentar {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero .hero-img {
+  animation: asentar 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
