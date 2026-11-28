@@ -2,122 +2,263 @@
  * ---------------------------------------------------------------
  * content.ts  —  TODO el contenido del sitio en un solo lugar
  * ---------------------------------------------------------------
- * Si queres cambiar un texto, una foto o un dato, se cambia ACA.
+ * Si queres cambiar un texto o una foto, se cambia ACA.
  * No hace falta tocar ningun componente.
  *
- * Las fotos viven en la carpeta /public, por eso se escriben
- * empezando con "/" (por ejemplo "/hero.jpg").
+ * Las fotos viven en /public, por eso empiezan con "/".
  * ---------------------------------------------------------------
  */
 
 export const site = {
   name: "Lucio Roa",
-  title: "Lucio Roa — Kickboxing & K1",
+  title: "Lucio Roa — Portfolio",
   description:
-    "Lucio Roa, 18 años, peleador activo de Kickboxing y K1 en Paternal, Buenos Aires. Entrenamiento personalizado: tecnica, nutricion y acompanamiento.",
-  location: "Paternal, Buenos Aires, Argentina",
+    "Portfolio de Lucio Roa. Peleo Muay Thai, soy hincha de Argentinos Juniors desde siempre, y mis cosas favoritas son entrenar, estar con mis amigos, mi gata y comer.",
+  handle: "@lucio_roa_",
   year: 2026,
 } as const;
 
-export const topbar = {
-  name: "LUCIO ROA",
-  cta: { label: "Sumate", href: "#contacto" },
+export const nav = {
+  brand: "Lucio",
+  links: [
+    { label: "Sobre mí", href: "#sobre-mi" },
+    { label: "Muay Thai", href: "#muay-thai" },
+    { label: "Argentinos", href: "#argentinos" },
+    { label: "Mi gente", href: "#mi-gente" },
+    { label: "Contacto", href: "#contacto" },
+  ],
 } as const;
 
 export const hero = {
-  eyebrow: "Kickboxing · K1 · Paternal, Bs. As.",
-  titleLine1: "LUCIO",
-  titleLine2: "ROA",
-  tagline:
-    "18 años. Peleador activo de Kickboxing y K1. Ahora abro un cupo limitado de entrenamiento personalizado para quien quiere progresar en serio — en el ring o fuera de él.",
-  image: { src: "/hero.jpg", alt: "Lucio Roa en el gimnasio, con guantes puestos" },
-  ctas: [
-    { label: "Quiero entrenar con Lucio", href: "#contacto", variant: "primary" },
-    { label: "Ver el gimnasio", href: "#gym", variant: "ghost" },
+  tag: "PORTFOLIO · 2026",
+  line1: "HOLA, SOY",
+  line2: "Lucio Roa",
+  intro:
+    "Peleo Muay Thai, soy hincha de Argentinos Juniors desde siempre, y mis cosas favoritas son entrenar, estar con mis amigos, mi gata y comer.",
+  image: { src: "/hero.jpg", alt: "Lucio Roa con los guantes puestos" },
+  datos: [
+    { emoji: "🥊", label: "Muay Thai" },
+    { emoji: "🔴⚪", label: "Argentinos" },
+    { emoji: "🏆", label: "Campeón" },
   ],
 } as const;
 
-export const stats = [
-  { num: "18", label: "Años" },
-  { num: "K1 / KB", label: "Disciplinas" },
-  { num: "Paternal", label: "Base de entrenamiento, CABA" },
-] as const;
-
-export const about = {
-  eyebrow: "Quién te entrena",
-  heading: "Un peleador activo, no un instructor de manual.",
-  pull: "“Lo que te enseño es lo que yo mismo entreno todos los días.”",
-  image: { src: "/about.jpg", alt: "Lucio Roa de pie junto a las bolsas de boxeo" },
-  paragraphs: [
-    "Me llamo Lucio Roa, tengo 18 años y compito activamente en Kickboxing y K1. Entreno en Paternal, Buenos Aires, donde construí mi base a fuerza de rutina: bolsa, pads, sparring y muchas horas de gimnasio.",
-    "Ahora abro un cupo limitado de alumnos para entrenamiento personalizado — para quien quiere pelear, o para quien quiere entrenar con la exigencia y la estructura de alguien que compite de verdad.",
-  ],
-} as const;
-
-export const breakSection = {
-  id: "gym",
-  image: { src: "/break.jpg", alt: "Lucio Roa concentrado antes de entrenar" },
-  // La palabra del medio se pinta en rojo.
-  before: "Disciplina.",
-  highlight: "Constancia.",
-  after: "Resultados.",
-} as const;
-
-export const services = {
-  eyebrow: "El plan",
-  heading: "Entrenamiento personalizado, todo en uno",
+export const miMundo = {
+  heading: "MI MUNDO",
   cards: [
     {
-      icon: "glove",
-      title: "Entrenamiento",
-      text: "Técnica de Kickboxing y K1, trabajo de pads, acondicionamiento físico y planificación semanal adaptada a tu nivel y a tu objetivo.",
+      title: "ARGENTINOS",
+      text: "El Bicho de La Paternal, de toda la vida.",
+      image: { src: "/mundo-argentinos.jpg", alt: "La hinchada de Argentinos Juniors" },
     },
     {
-      icon: "nutrition",
-      title: "Nutrición",
-      text: "Pautas de alimentación ajustadas a tu rutina de entrenamiento, pensadas para rendir en los trabajos fuertes y recuperar bien.",
+      title: "MIS AMIGOS",
+      text: "Los de siempre, con los que voy a todos lados.",
+      image: { src: "/mundo-amigos.jpg", alt: "Lucio con sus amigos" },
     },
     {
-      icon: "people",
-      title: "Acompañamiento",
-      text: "Seguimiento constante, corrección de técnica clase a clase y contacto directo conmigo para resolver dudas entre sesiones.",
+      title: "MI GATA",
+      text: "La que me espera cuando vuelvo del gym.",
+      image: { src: "/mundo-gata.jpg", alt: "La gata de Lucio durmiendo" },
+    },
+    {
+      title: "ENTRENANDO",
+      text: "Pads, bolsa y muchas horas de gimnasio.",
+      image: { src: "/mundo-entrenando.jpg", alt: "Lucio entrenando con pads" },
+    },
+    {
+      title: "COMIDA",
+      text: "Entrenar da hambre. Después se repone.",
+      image: { src: "/mundo-comida.jpg", alt: "Una tabla de sushi" },
+    },
+    {
+      title: "MI PRIMER TROFEO",
+      text: "El premio a todo el esfuerzo.",
+      image: { src: "/mundo-trofeo.jpg", alt: "El primer trofeo de Lucio" },
     },
   ],
 } as const;
 
-export const gallery = {
-  eyebrow: "Día a día",
-  heading: "Adentro del gimnasio",
-  images: [
-    { src: "/gallery-1.jpg", alt: "Entrenamiento de Lucio Roa" },
-    { src: "/gallery-2.jpg", alt: "Entrenamiento de Lucio Roa" },
-    { src: "/gallery-3.jpg", alt: "Entrenamiento de Lucio Roa" },
-    { src: "/gallery-4.jpg", alt: "Entrenamiento de Lucio Roa" },
-    { src: "/gallery-5.jpg", alt: "Entrenamiento de Lucio Roa" },
-    { src: "/gallery-6.jpg", alt: "Entrenamiento de Lucio Roa" },
+export const sobreMi = {
+  id: "sobre-mi",
+  eyebrow: "01 — QUIÉN SOY",
+  heading: "SOBRE MÍ",
+  quote: "“Lo que hago en el gimnasio se nota en todo lo demás.”",
+  text: "Soy un chico que vive entre el gimnasio, la cancha y la calle con mis amigos. El Muay Thai me ordenó la cabeza: me enseñó a ser constante, a bancarme cuando las cosas cuestan y a respetar a todos. Cuando no entreno, ando en bici, juego a la compu, escucho música o salgo a comer sushi.",
+  image: { src: "/sobre-mi.jpg", alt: "Lucio Roa con el equipo de entrenamiento" },
+  datos: [
+    { k: "Deporte", v: "Muay Thai" },
+    { k: "Club", v: "Argentinos Juniors" },
+    { k: "Comida favorita", v: "Sushi" },
+    { k: "En casa", v: "Mi gata" },
+    { k: "Fuera del gym", v: "Bici, gaming y música" },
   ],
 } as const;
 
-export const contact = {
+export const muayThai = {
+  id: "muay-thai",
+  eyebrow: "02 — MI DEPORTE",
+  heading: "MUAY THAI",
+  text: "El arte de las ocho armas: puños, codos, rodillas y patadas. Entreno varias veces por semana, y cada clase me deja mejor que como entré.",
+  fotos: [
+    { src: "/mt-1.jpg", alt: "Lucio de espaldas con la remera de entrenamiento" },
+    { src: "/mt-2.jpg", alt: "Lucio de perfil en guardia" },
+    { src: "/mt-3.jpg", alt: "Lucio con los guantes en alto" },
+    { src: "/mt-4.jpg", alt: "Lucio con los guantes blancos" },
+    { src: "/mt-5.jpg", alt: "Lucio de cuerpo entero con el equipo completo" },
+    { src: "/mt-6.jpg", alt: "Lucio con los guantes apoyados" },
+    { src: "/mt-7.jpg", alt: "Lucio en pose de guardia" },
+    { src: "/mt-8.jpg", alt: "Lucio de perfil con el rashguard" },
+  ],
+  valores: [
+    { n: "01", title: "DISCIPLINA", text: "Entrenar aunque no tenga ganas." },
+    { n: "02", title: "RESPETO", text: "Al profe, al compañero y al rival." },
+    { n: "03", title: "CONSTANCIA", text: "Mejorar un poco cada día." },
+  ],
+} as const;
+
+export const miEquipo = {
+  eyebrow: "03 — LO QUE LLEVO AL GYM",
+  heading: "MI EQUIPO",
+  items: [
+    {
+      title: "GUANTES",
+      text: "Los que más golpes aguantaron.",
+      image: { src: "/equipo-guantes.jpg", alt: "Los guantes de Lucio" },
+    },
+    {
+      title: "CAMPERA",
+      text: "Para llegar y para irme del gym.",
+      image: { src: "/equipo-campera.jpg", alt: "La campera de entrenamiento" },
+    },
+    {
+      title: "BOLSO",
+      text: "Todo adentro y nunca falta nada.",
+      image: { src: "/equipo-bolso.jpg", alt: "El bolso de entrenamiento" },
+    },
+    {
+      title: "REMERA",
+      text: "La que uso para los días importantes.",
+      image: { src: "/equipo-remera.jpg", alt: "La remera de competencia" },
+    },
+  ],
+} as const;
+
+export const trayectoria = {
+  eyebrow: "04 — TRAYECTORIA",
+  heading: "MI CAMINO",
+  image: { src: "/trofeo.jpg", alt: "El primer trofeo de Lucio" },
+  hitos: [
+    {
+      year: "2022",
+      title: "PRIMERA CLASE",
+      text: "Entré al gimnasio sin saber nada. Salí destruido y con ganas de volver.",
+    },
+    {
+      year: "2023",
+      title: "PRIMEROS GUANTES",
+      text: "Me compré mi propio equipo y empecé a entrenar en serio.",
+    },
+    {
+      year: "2025",
+      title: "SESIÓN DE FOTOS",
+      text: "Mi primera producción de fotos como peleador.",
+    },
+    {
+      year: "2026",
+      title: "MI PRIMER TROFEO",
+      text: "El premio a todo el esfuerzo. Y es solo el principio.",
+    },
+  ],
+} as const;
+
+export const argentinos = {
+  id: "argentinos",
+  eyebrow: "05 — MI CLUB",
+  heading: "SOY DEL BICHO.",
+  text: "Argentinos Juniors, La Paternal. El Semillero del Mundo, el club donde debutó Maradona. Rojo y blanco de toda la vida: lo llevo en el pecho cuando voy a la cancha y cuando me subo a entrenar.",
+  chips: ["La Paternal", "Estadio Diego A. Maradona", "Semillero del Mundo"],
+  image: { src: "/argentinos.jpg", alt: "La hinchada de Argentinos Juniors en la cancha" },
+} as const;
+
+export const fueraDelGym = {
+  eyebrow: "06 — MI DÍA A DÍA",
+  heading: "FUERA DEL GYM",
+  text: "No todo es entrenar. Estas son las cosas que hago cuando me saco los guantes.",
+  /** alto relativo de cada foto, para armar el mosaico como en el diseño */
+  columnas: [
+    [
+      { src: "/gym-bici.jpg", alt: "Saliendo en bici de noche", caption: "Salir en bici de noche", alto: 460 },
+      { src: "/gym-calles.jpg", alt: "Las calles del barrio", caption: "Las calles de mi barrio", alto: 240 },
+    ],
+    [
+      { src: "/gym-gaming.jpg", alt: "La compu lista para jugar", caption: "Gaming con los pibes", alto: 330 },
+      { src: "/gym-musica.jpg", alt: "La música que escucha Lucio", caption: "La música que me acompaña", alto: 370 },
+    ],
+    [
+      { src: "/gym-playa.jpg", alt: "Vacaciones en la playa con amigos", caption: "Vacaciones en la playa", alto: 480 },
+      { src: "/gym-detalles.jpg", alt: "Una flor en la vereda", caption: "Pequeños detalles", alto: 220 },
+    ],
+    [
+      { src: "/gym-vida.jpg", alt: "Un rincón del día a día", caption: "Vida diaria", alto: 300 },
+      { src: "/gym-antes.jpg", alt: "Lucio antes de entrenar", caption: "Antes de entrenar", alto: 400 },
+    ],
+  ],
+} as const;
+
+export const loQueComo = {
+  eyebrow: "07 — COMIDA",
+  heading: "LO QUE COMO",
+  titulo: "SUSHI > TODO.",
+  text: "Entrenar da hambre. Mi plan favorito después del gym es una buena tabla de sushi, pero también me banco una buena pasta o lo que haya en casa.",
+  image: { src: "/comida-sushi.jpg", alt: "Una tabla de sushi" },
+  extras: [
+    { src: "/comida-almuerzo.jpg", alt: "Un almuerzo", caption: "Almuerzo" },
+    { src: "/comida-cena.jpg", alt: "Una cena con amigos", caption: "Cena con amigos" },
+  ],
+} as const;
+
+export const miGente = {
+  id: "mi-gente",
+  eyebrow: "08 — LOS QUE ME BANCAN",
+  heading: "MI GENTE",
+  personas: [
+    {
+      title: "MIS AMIGOS",
+      text: "Los de siempre. Con ellos voy a todos lados.",
+      image: { src: "/gente-amigos.jpg", alt: "Lucio con sus amigos" },
+      /** inclinación en grados, para el efecto de foto pegada */
+      giro: -2.5,
+    },
+    {
+      title: "LAS SALIDAS",
+      text: "Las noches que después se cuentan mil veces.",
+      image: { src: "/gente-salidas.jpg", alt: "Una salida con amigos" },
+      giro: 1.5,
+    },
+    {
+      title: "MI GATA",
+      text: "La que me espera cuando vuelvo del gym.",
+      image: { src: "/gente-gata.jpg", alt: "La gata de Lucio" },
+      giro: 2.5,
+    },
+  ],
+} as const;
+
+export const contacto = {
   id: "contacto",
-  eyebrow: "Cupos limitados",
-  heading: "Sumate al entrenamiento",
-  text: "Dejá tus datos y te contesto para coordinar una primera charla: nivel actual, objetivos y disponibilidad. Entrenamiento, nutrición y acompañamiento, todo en un mismo plan armado para vos.",
-  fields: {
-    name: { label: "Nombre" },
-    contact: { label: "Email o teléfono" },
-    message: {
-      label: "Contanos tu objetivo",
-      placeholder: "Nivel actual, objetivo, disponibilidad horaria...",
-    },
-  },
-  submit: "Enviar consulta",
-  sending: "Enviando...",
-  success: "¡Listo! Guardamos tu consulta — Lucio te responde a la brevedad para coordinar.",
-  error: "Uy, no se pudo enviar. Probá de nuevo en un rato.",
+  eyebrow: "09 — CONTACTO",
+  heading: "¿HABLAMOS?",
+  text: "Si querés entrenar conmigo, sacarme fotos o charlar de Argentinos, escribime.",
+  botones: [
+    { label: "Instagram", href: "https://instagram.com/lucio_roa_" },
+    { label: "TikTok", href: "https://tiktok.com/@lucio_roa_" },
+    { label: "Mail", href: "mailto:hola@lucioroa.com" },
+  ],
 } as const;
 
 export const footer = {
-  left: `© ${site.year} Lucio Roa — Kickboxing & K1`,
-  right: site.location,
+  frase: "ENTRENO. COMO MUCHO. BANCO AL BICHO.",
+  handle: site.handle,
+  handleHref: "https://instagram.com/lucio_roa_",
 } as const;
