@@ -913,3 +913,40 @@ textarea:hover {
 .confirm {
   animation: subir 0.45s ease both;
 }
+
+/* ---------- respetar "reducir movimiento" ----------
+   Si la persona lo pidió en su sistema (accesibilidad: mareos,
+   vértigo, migrañas), se apaga TODO el movimiento nuevo. El sitio
+   queda igual de usable, solo que estático. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero .hero-img,
+  .hero .eyebrow,
+  .hero h1,
+  .hero .tagline,
+  .hero .ctas {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card:hover .ic,
+  .btn-primary:active,
+  .btn-ghost:active {
+    transform: none !important;
+  }
+}
