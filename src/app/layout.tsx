@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Barlow_Condensed, Work_Sans } from "next/font/google";
+import { Anton, AR_One_Sans, Inter } from "next/font/google";
 import { site } from "@/data/content";
 import "./globals.css";
 
-/* next/font descarga las fuentes en el build y las sirve desde
-   nuestro dominio: no hay pedido a Google al cargar la pagina. */
+/* Las tres tipografias que usa el diseño de Figma.
+   next/font las descarga en el build y las sirve desde nuestro
+   propio dominio: no hay pedido a Google al abrir la pagina. */
+
 const anton = Anton({
   subsets: ["latin"],
   weight: "400",
@@ -12,17 +14,17 @@ const anton = Anton({
   display: "swap",
 });
 
-const barlow = Barlow_Condensed({
+/* AR One Sans es variable: el eje ARRR controla el redondeo.
+   El diseño la usa en "Lucio Roa", "SUSHI > TODO." y "¿HABLAMOS?". */
+const arOne = AR_One_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-barlow",
+  variable: "--font-ar-one",
   display: "swap",
 });
 
-const workSans = Work_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-work-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -43,24 +45,22 @@ export const metadata: Metadata = {
   },
 };
 
-/* Hace que el sitio se mida con el ancho real del celular en vez de
-   simular una pantalla de escritorio y achicar todo. */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b0a0a",
+  themeColor: "#f5f0e8",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    /* Las variables de las fuentes van en <html>, no en <body>:
-       los tokens de Tailwind (@theme) se declaran en :root, que es
-       <html>, y ahi tienen que poder resolver var(--font-anton). */
+    /* Las variables de las fuentes van en <html> porque los tokens de
+       Tailwind (@theme) se declaran en :root, que es <html>: ahi tienen
+       que poder resolver var(--font-anton). */
     <html
       lang="es-AR"
-      className={`${anton.variable} ${barlow.variable} ${workSans.variable}`}
+      className={`${anton.variable} ${arOne.variable} ${inter.variable}`}
     >
       <body>{children}</body>
     </html>

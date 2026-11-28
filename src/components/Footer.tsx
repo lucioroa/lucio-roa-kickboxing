@@ -2,11 +2,20 @@ import { footer } from "@/data/content";
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="wrap gutter">
-        <span>{footer.left}</span>
-        <span>{footer.right}</span>
-      </div>
-    </footer>
+    <div className="wrap">
+      <footer className="footer">
+        <div className="wrap">
+          <p className="frase">{footer.frase}</p>
+          <a
+            className="handle"
+            href={footer.handleHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {footer.handle}
+          </a>
+        </div>
+      </footer>
+    </div>
   );
 }

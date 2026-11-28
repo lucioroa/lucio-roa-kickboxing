@@ -1,25 +1,33 @@
-import TopBar from "@/components/TopBar";
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import About from "@/components/About";
-import BreakBanner from "@/components/BreakBanner";
-import Services from "@/components/Services";
-import Gallery from "@/components/Gallery";
-import Contact from "@/components/Contact";
+import MiMundo from "@/components/MiMundo";
+import SobreMi from "@/components/SobreMi";
+import MuayThai from "@/components/MuayThai";
+import MiEquipo from "@/components/MiEquipo";
+import Trayectoria from "@/components/Trayectoria";
+import Argentinos from "@/components/Argentinos";
+import FueraDelGym from "@/components/FueraDelGym";
+import LoQueComo from "@/components/LoQueComo";
+import MiGente from "@/components/MiGente";
+import Contacto from "@/components/Contacto";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <TopBar />
+      <Nav />
       <main>
         <Hero />
-        <Stats />
-        <About />
-        <BreakBanner />
-        <Services />
-        <Gallery />
-        <Contact />
+        <MiMundo />
+        <SobreMi />
+        <MuayThai />
+        <MiEquipo />
+        <Trayectoria />
+        <Argentinos />
+        <FueraDelGym />
+        <LoQueComo />
+        <MiGente />
+        <Contacto />
       </main>
       <Footer />
     </>
