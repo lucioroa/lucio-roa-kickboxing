@@ -828,3 +828,22 @@ footer .wrap {
 .hero .hero-img {
   animation: asentar 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
+
+/* ---------- barra de arriba al scrollear ----------
+   Arriba de todo es un degradado transparente sobre la foto. Apenas
+   se scrollea pasa a fondo sólido con una línea, para que el nombre
+   se siga leyendo sobre cualquier sección. */
+
+.topbar {
+  transition:
+    background-color 0.35s ease,
+    backdrop-filter 0.35s ease,
+    border-color 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.topbar.is-scrolled {
+  background: rgba(11, 10, 10, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom-color: var(--line);
+}
