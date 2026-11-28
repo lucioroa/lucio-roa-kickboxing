@@ -950,3 +950,28 @@ textarea:hover {
     transform: none !important;
   }
 }
+
+/* ---------- navegación y foco ----------
+   Los links del sitio apuntan a #gym y #contacto. Con scroll suave
+   el salto se entiende mejor, y el scroll-margin evita que la barra
+   fija tape el título de la sección al llegar. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+#gym,
+#contacto {
+  scroll-margin-top: 72px;
+}
+
+/* Foco visible solo para quien navega con teclado (:focus-visible),
+   no para quien hace click. Sin esto, moverse con Tab es a ciegas. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

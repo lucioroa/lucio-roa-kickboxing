@@ -36,15 +36,14 @@ export default function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    // Si el sistema pide menos movimiento, se muestra directo.
+    // Si el sistema pide menos movimiento no observamos nada: la regla
+    // @media (prefers-reduced-motion) del CSS ya deja el bloque visible,
+    // y así evitamos tocar el estado al montar.
     const sinMovimiento = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (sinMovimiento) {
-      setVisible(true);
-      return;
-    }
+    if (sinMovimiento) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
