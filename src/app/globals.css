@@ -758,3 +758,24 @@ footer .wrap {
     filter: grayscale(0.25) contrast(1.05);
   }
 }
+
+/* ===============================================================
+   ANIMACIONES
+   Todas son solo opacidad y transform, que son las dos propiedades
+   que el navegador puede animar sin recalcular el layout. Por eso
+   no trabancan el scroll.
+   =============================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
